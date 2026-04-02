@@ -1,11 +1,11 @@
 ﻿namespace knightmoves;
 
-public class Label{
-    Func<string, string> Formatter = (prefix, value) => $"{prefix} - {value}";
+public class Label
+{
+    public Func<string, string, string> LabelFormatter = (prefix, value) => $"{prefix} - {value}";
 
-    public Formatter LabelFormatter = new Formatter();
-
-    public string FormatAddress(string address){
-        return LabelFormatter.Format("US", address);
+    public string FormatAddress(string address)
+    {
+        return LabelFormatter("US", address);
     }
 }
